@@ -1,10 +1,9 @@
 "use client";
 import { useState } from "react";
-import { deal, type Card } from "@/lib/game";
-import { themes } from "@/lib/questions";
 import Host from "./Host";
 import KahaniTwist from "./KahaniTwist";
 import Player from "./Player";
+import Trivia from "./Trivia";
 import WhoAmI from "./WhoAmI";
 
 type Mode = "games" | "trivia" | "host" | "join" | "whoami" | "twist";
@@ -20,24 +19,6 @@ const games: { icon: string; name: string; blurb: string; mode?: Mode }[] = [
 
 export default function Home() {
   const [mode, setMode] = useState<Mode>("games");
-  const [theme, setTheme] = useState("");
-  const [cards, setCards] = useState<Card[]>([]);
-  const [i, setI] = useState(0);
-  const [picked, setPicked] = useState("");
-  const [score, setScore] = useState(0);
-
-  const start = (name: string) => {
-    setTheme(name);
-    setCards(deal(name));
-    setI(0);
-    setScore(0);
-    setPicked("");
-  };
-  const pick = (c: string) => {
-    setPicked(c);
-    if (c === cards[i].answer) setScore((s) => s + 1);
-  };
-  const card = cards[i];
 
   return (
     <main>
@@ -64,55 +45,8 @@ export default function Home() {
           </div>
           <button className="link" onClick={() => setMode("join")}>Have a room code? Join a game</button>
         </>
-      ) : !theme ? (
-        <>
-          <h2>Bollywood Trivia</h2>
-          <h3>Play with friends</h3>
-          <p>One screen hosts. Everyone else buzzes in from their phone.</p>
-          <div className="stack">
-            <button className="next" onClick={() => setMode("host")}>Host a game</button>
-            <button onClick={() => setMode("join")}>Join a game</button>
-          </div>
-          <h3>Play solo</h3>
-          <div className="stack">
-            {Object.keys(themes).map((t) => (
-              <button key={t} onClick={() => start(t)}>{t}</button>
-            ))}
-          </div>
-          <button className="link" onClick={() => setMode("games")}>All games</button>
-        </>
-      ) : card ? (
-        <>
-          <p>{theme}: question {i + 1} of {cards.length}</p>
-          <h2>{card.q}</h2>
-          <div className="stack">
-            {card.choices.map((c) => (
-              <button
-                key={c}
-                disabled={!!picked}
-                className={!picked ? "" : c === card.answer ? "right" : c === picked ? "wrong" : ""}
-                onClick={() => pick(c)}
-              >
-                {c}
-                {picked && c === card.answer && " ✓"}
-                {picked === c && c !== card.answer && " ✗"}
-              </button>
-            ))}
-          </div>
-          {picked && (
-            <button className="next" onClick={() => { setI(i + 1); setPicked(""); }}>
-              {i + 1 < cards.length ? "Next question" : "See my score"}
-            </button>
-          )}
-        </>
       ) : (
-        <>
-          <h2 aria-live="polite">You scored {score} out of {cards.length}</h2>
-          <div className="stack">
-            <button className="next" onClick={() => start(theme)}>Play again</button>
-            <button onClick={() => setTheme("")}>Choose another theme</button>
-          </div>
-        </>
+        <Trivia onHost={() => setMode("host")} onJoin={() => setMode("join")} onExit={() => setMode("games")} />
       )}
     </main>
   );

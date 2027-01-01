@@ -1,11 +1,12 @@
 "use client";
 import { useState } from "react";
-import type { Mystery } from "@/lib/mysteries";
-import { isRight, pointsFor, suggest, type Progress } from "@/lib/whoami";
+import type { Mystery, Title } from "@/lib/types";
+import { pointsFor, suggest, type Progress } from "@/lib/whoami";
 
 // One mystery, from first clue to reveal. Give it a new `key` for each mystery.
-export default function MysteryCard({ mystery, onChange, children }: {
+export default function MysteryCard({ mystery, titles, onChange, children }: {
   mystery: Mystery;
+  titles: Title[]; // what the guess box can suggest
   onChange: (p: Progress) => void;
   children: React.ReactNode; // shown after the reveal
 }) {
@@ -19,10 +20,10 @@ export default function MysteryCard({ mystery, onChange, children }: {
   const nextClue = (tried = wrong) => update(last ? { shown, wrong: tried, points: 0 } : { shown: shown + 1, wrong: tried, points: null });
   const guess = (title: string) => {
     setTyped("");
-    if (isRight(mystery, title)) return update({ ...progress, points: pointsFor(shown) });
+    if (title === mystery.title) return update({ ...progress, points: pointsFor(shown) });
     nextClue([...wrong, title]);
   };
-  const matches = suggest(typed, wrong);
+  const matches = suggest(typed, titles, wrong);
 
   return (
     <>

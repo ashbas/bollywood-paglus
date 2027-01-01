@@ -1,30 +1,24 @@
 "use client";
 import { useState } from "react";
-import { shuffle } from "@/lib/game";
-import { plots } from "@/lib/plots";
-
-const ROUND = 10;
-const deal = () =>
-  shuffle(plots).slice(0, ROUND).map((p) => ({
-    ...p,
-    choices: shuffle([p.title, ...shuffle(plots.filter((o) => o.title !== p.title)).slice(0, 3).map((o) => o.title)]),
-  }));
+import type { PlotCard } from "@/lib/types";
+import { useApi, Waiting } from "./useApi";
 
 export default function KahaniTwist({ onExit }: { onExit: () => void }) {
-  const [round, setRound] = useState(deal); // only mounted after a tap, so random is safe here
+  const api = useApi<PlotCard[]>("/api/kahani-mein-twist");
   const [i, setI] = useState(0);
   const [score, setScore] = useState(0);
   const [picked, setPicked] = useState("");
-  const card = round[i];
+  const round = api.data;
+  const card = round?.[i];
 
   const pick = (c: string) => {
     setPicked(c);
-    if (c === card.title) setScore(score + 1);
+    if (c === card?.title) setScore(score + 1);
   };
 
   return (
     <>
-      {card ? (
+      {!round ? <Waiting {...api} /> : card ? (
         <>
           <h2>Kahani Mein Twist</h2>
           <p>Plot {i + 1} of {round.length}. Score: {score}</p>
@@ -53,7 +47,7 @@ export default function KahaniTwist({ onExit }: { onExit: () => void }) {
       ) : (
         <>
           <h2 aria-live="polite">You scored {score} out of {round.length}</h2>
-          <button className="next" onClick={() => { setRound(deal()); setI(0); setScore(0); }}>Play again</button>
+          <button className="next" onClick={() => { setI(0); setScore(0); api.reload(); }}>Play again</button>
         </>
       )}
       <button className="link" onClick={onExit}>All games</button>

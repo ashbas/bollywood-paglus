@@ -1,15 +1,18 @@
 "use client";
 import { useEffect, useReducer, useRef, useState } from "react";
 import type { DataConnection, Peer } from "peerjs";
-import { ANSWER_SECONDS, deal, initial, reduce, view } from "@/lib/game";
+import { ANSWER_SECONDS, initial, reduce, view } from "@/lib/game";
 import { peerOptions, roomId, type ToHost, type ToPlayer } from "@/lib/net";
-import { themes } from "@/lib/questions";
+import type { Card } from "@/lib/types";
 import Scores from "./Scores";
+import { getJson, useApi, Waiting } from "./useApi";
 
 const newCode = () => Array.from({ length: 4 }, () => "ABCDEFGHJKMNPQRSTUVWXYZ"[Math.floor(Math.random() * 23)]).join("");
 
 export default function Host({ onExit }: { onExit: () => void }) {
   const [s, dispatch] = useReducer(reduce, initial);
+  const themes = useApi<string[]>("/api/trivia");
+  const [starting, setStarting] = useState(false);
   const [code, setCode] = useState("");
   const [error, setError] = useState("");
   const [left, setLeft] = useState(ANSWER_SECONDS);
@@ -89,7 +92,17 @@ export default function Host({ onExit }: { onExit: () => void }) {
   }, [s.phase, s.buzzed, s.i]);
 
   const v = view(s);
-  const start = (theme: string) => dispatch({ type: "start", theme, cards: deal(theme) });
+  const start = async (theme: string) => {
+    setStarting(true);
+    try {
+      const cards = await getJson<Card[]>(`/api/trivia/round?theme=${encodeURIComponent(theme)}`);
+      setError("");
+      dispatch({ type: "start", theme, cards });
+    } catch {
+      setError("Couldn’t load the questions. Check your internet connection and try again.");
+    }
+    setStarting(false);
+  };
 
   return (
     <>
@@ -106,9 +119,11 @@ export default function Host({ onExit }: { onExit: () => void }) {
           {s.players.some((p) => p.online) && (
             <>
               <p>{s.phase === "done" ? "Play another round:" : "Everyone in? Pick a theme to start."}</p>
-              <div className="stack">
-                {Object.keys(themes).map((t) => <button key={t} onClick={() => start(t)}>{t}</button>)}
-              </div>
+              {themes.data ? (
+                <div className="stack">
+                  {themes.data.map((t) => <button key={t} disabled={starting} onClick={() => start(t)}>{t}</button>)}
+                </div>
+              ) : <Waiting {...themes} />}
             </>
           )}
         </>

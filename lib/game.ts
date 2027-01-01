@@ -1,10 +1,9 @@
 // Rules of the buzzer game. The host's browser is the only referee.
-import { themes, type Question } from "./questions";
+import type { Card } from "./types";
 
 export const POINTS = 10;
 export const ANSWER_SECONDS = 10;
 
-export type Card = { q: string; answer: string; choices: string[] };
 export type Player = { name: string; score: number; online: boolean };
 export type State = {
   phase: "lobby" | "open" | "buzzed" | "reveal" | "done";
@@ -24,17 +23,6 @@ export type Action =
   | { type: "buzz"; name: string; i: number }
   | { type: "answer"; name: string; i: number; choice: string } // "" means time ran out
   | { type: "reveal" | "next" };
-
-export const shuffle = <T,>(a: readonly T[]) => {
-  const b = [...a];
-  for (let i = b.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [b[i], b[j]] = [b[j], b[i]];
-  }
-  return b;
-};
-export const deal = (theme: string): Card[] =>
-  shuffle<Question>(themes[theme]).map(({ q, options }) => ({ q, answer: options[0], choices: shuffle(options) }));
 
 export const initial: State = { phase: "lobby", theme: "", cards: [], i: 0, players: [], buzzed: "", locked: [] };
 
