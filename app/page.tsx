@@ -1,21 +1,12 @@
 "use client";
 import { useState } from "react";
-import { themes, type Question } from "@/lib/questions";
-
-const shuffle = <T,>(a: readonly T[]) => {
-  const b = [...a];
-  for (let i = b.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [b[i], b[j]] = [b[j], b[i]];
-  }
-  return b;
-};
-
-type Card = { q: string; answer: string; choices: string[] };
-const deal = (qs: Question[]): Card[] =>
-  shuffle(qs).map(({ q, options }) => ({ q, answer: options[0], choices: shuffle(options) }));
+import { deal, type Card } from "@/lib/game";
+import { themes } from "@/lib/questions";
+import Host from "./Host";
+import Player from "./Player";
 
 export default function Home() {
+  const [mode, setMode] = useState<"menu" | "host" | "join">("menu");
   const [theme, setTheme] = useState("");
   const [cards, setCards] = useState<Card[]>([]);
   const [i, setI] = useState(0);
@@ -24,7 +15,7 @@ export default function Home() {
 
   const start = (name: string) => {
     setTheme(name);
-    setCards(deal(themes[name]));
+    setCards(deal(name));
     setI(0);
     setScore(0);
     setPicked("");
@@ -38,9 +29,19 @@ export default function Home() {
   return (
     <main>
       <h1>Bollywood Paglus</h1>
-      {!theme ? (
+      {mode === "host" ? (
+        <Host onExit={() => setMode("menu")} />
+      ) : mode === "join" ? (
+        <Player onExit={() => setMode("menu")} />
+      ) : !theme ? (
         <>
-          <p>Pick a theme and prove how filmy you are.</p>
+          <h2>Play with friends</h2>
+          <p>One screen hosts. Everyone else buzzes in from their phone.</p>
+          <div className="stack">
+            <button className="next" onClick={() => setMode("host")}>Host a game</button>
+            <button onClick={() => setMode("join")}>Join a game</button>
+          </div>
+          <h2>Play solo</h2>
           <div className="stack">
             {Object.keys(themes).map((t) => (
               <button key={t} onClick={() => start(t)}>{t}</button>
