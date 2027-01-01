@@ -1,0 +1,11 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Baloo 2", sans-serif; min-height: 100vh; background: #14365c; color: #fff; border-top: 10px solid #ffb000; }
+main { max-width: 34rem; margin: auto; padding: 2rem 1.25rem; }
+h1 { font-size: clamp(2.5rem, 12vw, 4.5rem); line-height: 1; margin: 0 0 1rem; color: #ffb000; text-shadow: 4px 4px 0 #d6246e; }
+.stack { display: grid; gap: .75rem; }
+button { font: 500 1.15rem "Baloo 2", sans-serif; text-align: left; padding: .9rem 1.1rem; background: #fff; color: #14365c; border: 0; border-radius: .5rem; box-shadow: 4px 4px 0 #d6246e; cursor: pointer; }
+button:disabled { cursor: default; }
+button:focus-visible { outline: 3px solid #ffb000; outline-offset: 3px; }
+.right { background: #b9f2c0; }
+.wrong { background: #ffc4c4; }
+.next { background: #ffb000; margin-top: 1.25rem; }
