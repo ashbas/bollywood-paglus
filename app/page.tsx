@@ -2,16 +2,17 @@
 import { useState } from "react";
 import { deal, type Card } from "@/lib/game";
 import { themes } from "@/lib/questions";
+import Daily from "./Daily";
 import Host from "./Host";
 import Player from "./Player";
 import WhoAmI from "./WhoAmI";
 
-type Mode = "games" | "trivia" | "host" | "join" | "whoami";
+type Mode = "games" | "trivia" | "host" | "join" | "whoami" | "daily";
 
 const games: { icon: string; name: string; blurb: string; mode?: Mode }[] = [
   { icon: "🎬", name: "Bollywood Trivia", blurb: "Solo, or buzz in with friends", mode: "trivia" },
   { icon: "🕵️", name: "Who Am I?", blurb: "Guess the movie from clues", mode: "whoami" },
-  { icon: "🧩", name: "Daily Filmy Puzzle", blurb: "One mystery a day" },
+  { icon: "🧩", name: "Daily Filmy Puzzle", blurb: "One mystery a day", mode: "daily" },
   { icon: "🎭", name: "Dumb Charades", blurb: "Act it out" },
   { icon: "🎤", name: "Antakshari", blurb: "Sing it forward" },
   { icon: "💬", name: "Dialogue Baazi", blurb: "Name that line" },
@@ -47,6 +48,8 @@ export default function Home() {
         <Player onExit={() => setMode("games")} />
       ) : mode === "whoami" ? (
         <WhoAmI onExit={() => setMode("games")} />
+      ) : mode === "daily" ? (
+        <Daily onExit={() => setMode("games")} />
       ) : mode === "games" ? (
         <>
           <h2>Pick your game</h2>

@@ -6,6 +6,8 @@ Bollywood party games. First up: themed trivia, solo or multiplayer.
 
 **Who Am I?:** guess the movie from up to five clues, solo. A guess on the first clue earns 5 points, on the last 1. A wrong guess reveals the next clue. Movies and clues live in `lib/mysteries.ts`.
 
+**Daily Filmy Puzzle:** one Who Am I? movie a day, the same for everyone, changing at the player's midnight. Progress and streaks are saved only in the player's browser. Movies live in `lib/dailies.ts` and repeat after the last one, so add new ones at the end before then.
+
     npm install
     npm run dev   # http://localhost:3000
 

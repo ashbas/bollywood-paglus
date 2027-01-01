@@ -19,7 +19,7 @@ export default function WhoAmI({ onExit }: { onExit: () => void }) {
         <>
           <h2>Who Am I?</h2>
           <p>Movie {i + 1} of {round.length}. Score: {score}</p>
-          <MysteryCard key={mystery.title} mystery={mystery} onSolved={(p) => setScore((s) => s + p)}>
+          <MysteryCard key={mystery.title} mystery={mystery} onChange={(p) => setScore((s) => s + (p.points ?? 0))}>
             <button className="next" onClick={() => setI(i + 1)}>{i + 1 < round.length ? "Next movie" : "See my score"}</button>
           </MysteryCard>
         </>

@@ -1,28 +1,27 @@
 "use client";
 import { useState } from "react";
 import type { Mystery } from "@/lib/mysteries";
-import { isRight, pointsFor, suggest } from "@/lib/whoami";
+import { isRight, pointsFor, suggest, type Progress } from "@/lib/whoami";
 
 // One mystery, from first clue to reveal. Give it a new `key` for each mystery.
-export default function MysteryCard({ mystery, onSolved, children }: {
+export default function MysteryCard({ mystery, start, onChange, children }: {
   mystery: Mystery;
-  onSolved: (points: number) => void; // 0 if they never got it
+  start?: Progress | null; // to pick up where they left off
+  onChange: (p: Progress) => void;
   children: React.ReactNode; // shown after the reveal
 }) {
-  const [shown, setShown] = useState(1);
+  const [progress, setProgress] = useState<Progress>(start ?? { shown: 1, wrong: [], points: null });
   const [typed, setTyped] = useState("");
-  const [wrong, setWrong] = useState<string[]>([]);
-  const [points, setPoints] = useState<number | null>(null);
+  const { shown, wrong, points } = progress;
   const last = shown === mystery.clues.length;
   const done = points !== null;
 
-  const finish = (p: number) => { setPoints(p); onSolved(p); };
-  const nextClue = () => (last ? finish(0) : setShown(shown + 1));
+  const update = (p: Progress) => { setProgress(p); onChange(p); };
+  const nextClue = (tried = wrong) => update(last ? { shown, wrong: tried, points: 0 } : { shown: shown + 1, wrong: tried, points: null });
   const guess = (title: string) => {
     setTyped("");
-    if (isRight(mystery, title)) return finish(pointsFor(shown));
-    setWrong([...wrong, title]);
-    nextClue();
+    if (isRight(mystery, title)) return update({ ...progress, points: pointsFor(shown) });
+    nextClue([...wrong, title]);
   };
   const matches = suggest(typed, wrong);
 
@@ -50,7 +49,7 @@ export default function MysteryCard({ mystery, onSolved, children }: {
             {matches.map((t) => <button type="button" key={t} onClick={() => guess(t)}>{t}</button>)}
             {typed.trim().length > 1 && !matches.length && <p className="hint">No movie in our list matches that. Try another title.</p>}
           </form>
-          <button className="next" onClick={nextClue}>{last ? "Give up and reveal" : "Show next clue"}</button>
+          <button className="next" onClick={() => nextClue()}>{last ? "Give up and reveal" : "Show next clue"}</button>
         </>
       )}
     </>
