@@ -5,8 +5,17 @@ import { themes } from "@/lib/questions";
 import Host from "./Host";
 import Player from "./Player";
 
+const games = [
+  { icon: "🎬", name: "Bollywood Trivia", blurb: "Solo, or buzz in with friends", ready: true },
+  { icon: "🕵️", name: "Who Am I?", blurb: "Guess from the clues" },
+  { icon: "🧩", name: "Daily Filmy Puzzle", blurb: "One mystery a day" },
+  { icon: "🎭", name: "Dumb Charades", blurb: "Act it out" },
+  { icon: "🎤", name: "Antakshari", blurb: "Sing it forward" },
+  { icon: "💬", name: "Dialogue Baazi", blurb: "Name that line" },
+];
+
 export default function Home() {
-  const [mode, setMode] = useState<"menu" | "host" | "join">("menu");
+  const [mode, setMode] = useState<"games" | "trivia" | "host" | "join">("games");
   const [theme, setTheme] = useState("");
   const [cards, setCards] = useState<Card[]>([]);
   const [i, setI] = useState(0);
@@ -30,23 +39,39 @@ export default function Home() {
     <main>
       <h1>Bollywood Paglus</h1>
       {mode === "host" ? (
-        <Host onExit={() => setMode("menu")} />
+        <Host onExit={() => setMode("trivia")} />
       ) : mode === "join" ? (
-        <Player onExit={() => setMode("menu")} />
+        <Player onExit={() => setMode("games")} />
+      ) : mode === "games" ? (
+        <>
+          <h2>Pick your game</h2>
+          <div className="games">
+            {games.map((g) => (
+              <button key={g.name} disabled={!g.ready} onClick={() => setMode("trivia")}>
+                <span className="icon" aria-hidden="true">{g.icon}</span>
+                <strong>{g.name}</strong>
+                <span>{g.ready ? g.blurb : "Coming soon"}</span>
+              </button>
+            ))}
+          </div>
+          <button className="link" onClick={() => setMode("join")}>Have a room code? Join a game</button>
+        </>
       ) : !theme ? (
         <>
-          <h2>Play with friends</h2>
+          <h2>Bollywood Trivia</h2>
+          <h3>Play with friends</h3>
           <p>One screen hosts. Everyone else buzzes in from their phone.</p>
           <div className="stack">
             <button className="next" onClick={() => setMode("host")}>Host a game</button>
             <button onClick={() => setMode("join")}>Join a game</button>
           </div>
-          <h2>Play solo</h2>
+          <h3>Play solo</h3>
           <div className="stack">
             {Object.keys(themes).map((t) => (
               <button key={t} onClick={() => start(t)}>{t}</button>
             ))}
           </div>
+          <button className="link" onClick={() => setMode("games")}>All games</button>
         </>
       ) : card ? (
         <>
