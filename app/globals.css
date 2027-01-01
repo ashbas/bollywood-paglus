@@ -9,3 +9,23 @@ button:focus-visible { outline: 3px solid #ffb000; outline-offset: 3px; }
 .right { background: #b9f2c0; }
 .wrong { background: #ffc4c4; }
 .next { background: #ffb000; margin-top: 1.25rem; }
+
+/* Filmy backdrop: a poster wall behind a spotlit cinema screen */
+body { background: radial-gradient(ellipse at 50% 0, #8e1737, #3a0a1c 70%) fixed #3a0a1c; border-top: 0; }
+.posters { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.posters svg { position: absolute; width: min(19vw, 20vh); box-shadow: 0 12px 30px #0009; font-family: "Baloo 2", sans-serif; }
+.posters svg:nth-child(1) { left: 2%; top: 2%; rotate: -6deg; }
+.posters svg:nth-child(2) { right: 2%; top: 2%; rotate: 6deg; }
+.posters svg:nth-child(3) { left: 7%; top: 35%; rotate: 4deg; }
+.posters svg:nth-child(4) { right: 7%; top: 35%; rotate: -4deg; }
+.posters svg:nth-child(5) { left: 2%; top: 68%; rotate: -4deg; }
+.posters svg:nth-child(6) { right: 2%; top: 68%; rotate: 4deg; }
+
+main { margin: 2rem auto; background: #14365cf2; border: 10px dotted #ffd23f; border-radius: 1rem; box-shadow: 0 0 0 6px #7a1f3d, 0 0 50px 8px #ffb00066; text-align: center; }
+main button { text-align: center; }
+h1 { font-size: clamp(2.5rem, 11vw, 4.2rem); }
+
+@media (max-width: 900px) {
+  .posters svg { width: 38vw; opacity: .45; }
+  main { margin: 1rem .75rem; }
+}
