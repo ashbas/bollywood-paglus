@@ -54,3 +54,8 @@ button.link { display: block; margin: 1.5rem auto 0; background: none; color: #f
 .games button { display: grid; justify-items: center; align-content: start; gap: .25rem; font-size: 1rem; line-height: 1.25; padding: 1rem .5rem; }
 .games .icon { font-size: 2.25rem; }
 .games button:disabled { opacity: .5; box-shadow: none; }
+
+/* Who Am I? */
+.clues { display: grid; gap: .6rem; padding: 0; margin: 1rem 0; list-style-position: inside; text-align: left; }
+.clues li { padding: .7rem 1rem; background: #fff; color: #14365c; border-radius: .5rem; }
+.hint { margin: 0; }

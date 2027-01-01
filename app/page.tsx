@@ -4,10 +4,13 @@ import { deal, type Card } from "@/lib/game";
 import { themes } from "@/lib/questions";
 import Host from "./Host";
 import Player from "./Player";
+import WhoAmI from "./WhoAmI";
 
-const games = [
-  { icon: "🎬", name: "Bollywood Trivia", blurb: "Solo, or buzz in with friends", ready: true },
-  { icon: "🕵️", name: "Who Am I?", blurb: "Guess from the clues" },
+type Mode = "games" | "trivia" | "host" | "join" | "whoami";
+
+const games: { icon: string; name: string; blurb: string; mode?: Mode }[] = [
+  { icon: "🎬", name: "Bollywood Trivia", blurb: "Solo, or buzz in with friends", mode: "trivia" },
+  { icon: "🕵️", name: "Who Am I?", blurb: "Guess the movie from clues", mode: "whoami" },
   { icon: "🧩", name: "Daily Filmy Puzzle", blurb: "One mystery a day" },
   { icon: "🎭", name: "Dumb Charades", blurb: "Act it out" },
   { icon: "🎤", name: "Antakshari", blurb: "Sing it forward" },
@@ -15,7 +18,7 @@ const games = [
 ];
 
 export default function Home() {
-  const [mode, setMode] = useState<"games" | "trivia" | "host" | "join">("games");
+  const [mode, setMode] = useState<Mode>("games");
   const [theme, setTheme] = useState("");
   const [cards, setCards] = useState<Card[]>([]);
   const [i, setI] = useState(0);
@@ -42,15 +45,17 @@ export default function Home() {
         <Host onExit={() => setMode("trivia")} />
       ) : mode === "join" ? (
         <Player onExit={() => setMode("games")} />
+      ) : mode === "whoami" ? (
+        <WhoAmI onExit={() => setMode("games")} />
       ) : mode === "games" ? (
         <>
           <h2>Pick your game</h2>
           <div className="games">
             {games.map((g) => (
-              <button key={g.name} disabled={!g.ready} onClick={() => setMode("trivia")}>
+              <button key={g.name} disabled={!g.mode} onClick={() => g.mode && setMode(g.mode)}>
                 <span className="icon" aria-hidden="true">{g.icon}</span>
                 <strong>{g.name}</strong>
-                <span>{g.ready ? g.blurb : "Coming soon"}</span>
+                <span>{g.mode ? g.blurb : "Coming soon"}</span>
               </button>
             ))}
           </div>

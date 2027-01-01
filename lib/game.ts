@@ -25,7 +25,7 @@ export type Action =
   | { type: "answer"; name: string; i: number; choice: string } // "" means time ran out
   | { type: "reveal" | "next" };
 
-const shuffle = <T,>(a: readonly T[]) => {
+export const shuffle = <T,>(a: readonly T[]) => {
   const b = [...a];
   for (let i = b.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
