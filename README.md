@@ -1,6 +1,8 @@
 # Bollywood Paglus
 
-Bollywood party games. First up: themed trivia.
+Bollywood party games. First up: themed trivia, solo or multiplayer.
+
+**Multiplayer:** one screen hosts and shows a room code; players join on their phones. The first buzz to reach the host answers (10 seconds, +10 points). A wrong answer locks that player out for the question. Connections are peer-to-peer through PeerJS's free public server, so some strict networks may not connect.
 
     npm install
     npm run dev   # http://localhost:3000
