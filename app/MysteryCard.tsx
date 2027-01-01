@@ -4,13 +4,12 @@ import type { Mystery } from "@/lib/mysteries";
 import { isRight, pointsFor, suggest, type Progress } from "@/lib/whoami";
 
 // One mystery, from first clue to reveal. Give it a new `key` for each mystery.
-export default function MysteryCard({ mystery, start, onChange, children }: {
+export default function MysteryCard({ mystery, onChange, children }: {
   mystery: Mystery;
-  start?: Progress | null; // to pick up where they left off
   onChange: (p: Progress) => void;
   children: React.ReactNode; // shown after the reveal
 }) {
-  const [progress, setProgress] = useState<Progress>(start ?? { shown: 1, wrong: [], points: null });
+  const [progress, setProgress] = useState<Progress>({ shown: 1, wrong: [], points: null });
   const [typed, setTyped] = useState("");
   const { shown, wrong, points } = progress;
   const last = shown === mystery.clues.length;

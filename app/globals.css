@@ -59,3 +59,6 @@ button.link { display: block; margin: 1.5rem auto 0; background: none; color: #f
 .clues { display: grid; gap: .6rem; padding: 0; margin: 1rem 0; list-style-position: inside; text-align: left; }
 .clues li { padding: .7rem 1rem; background: #fff; color: #14365c; border-radius: .5rem; }
 .hint { margin: 0; }
+
+/* Kahani Mein Twist */
+.plot { margin: 1rem 0 1.25rem; padding: 1.1rem 1.2rem; background: #ffd23f; color: #3a0a1c; border-radius: .5rem; font-size: 1.25rem; line-height: 1.4; }

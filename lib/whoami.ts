@@ -1,5 +1,4 @@
-// Clue-guessing rules shared by Who Am I? and the Daily Filmy Puzzle.
-import { dailies } from "./dailies";
+// Rules of Who Am I?
 import { decoys, mysteries, type Mystery } from "./mysteries";
 
 export const ROUND = 5; // mysteries per game
@@ -10,8 +9,7 @@ export const pointsFor = (cluesShown: number) => MAX_POINTS + 1 - cluesShown;
 // "Chak De! India" and "chak de india" should match.
 const plain = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
 
-const answers = [...mysteries, ...dailies];
-const titles = [...answers, ...decoys.filter((d) => !answers.some((m) => m.title === d)).map((title) => ({ title, aliases: [] }))]
+const titles = [...mysteries, ...decoys.filter((d) => !mysteries.some((m) => m.title === d)).map((title) => ({ title, aliases: [] }))]
   .map(({ title, aliases = [] }) => ({ title, names: [title, ...aliases] }))
   .map(({ title, names }) => ({ title, names: names.map(plain) }))
   .sort((a, b) => a.title.localeCompare(b.title));
